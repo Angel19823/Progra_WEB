@@ -1,0 +1,37 @@
+<h2>Personajes de Los Simpson</h2>
+
+<div *ngIf="loading">Cargando personajes...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table *ngIf="!loading && !error && personajes.length" border="1">
+  <thead>
+    <tr>
+      <th>Imagen</th>
+      <th>Id</th>
+      <th>Nombre</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let personaje of personajes; let i = index">
+      <td><img [src]="personaje.imageUrl" alt="{{personaje.name}}" width="80"></td>
+      <td>{{ personaje.id }}</td>
+      <td>{{ personaje.name }}</td>
+      <td>
+        <button type="button" (click)="show(personaje)">Ver</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !error && !personajes.length">No hay personajes para mostrar.</div>
+
+<!-- Tarjeta de detalle -->
+<div *ngIf="selected" class="detalle">
+  <h3>Detalle</h3>
+  <img [src]="selected.imageUrl" alt="{{selected.name}}" width="150">
+  <p><strong>ID:</strong> {{ selected.id }}</p>
+  <p><strong>Nombre:</strong> {{ selected.name }}</p>
+  <p *ngIf="selected?.quotes"><strong>Frases:</strong> {{ selected.quotes }}</p>
+  <button type="button" (click)="clearSelection()">Cerrar</button>
+</div>
